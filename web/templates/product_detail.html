@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm p-4 col-lg-8">
+  <h1 class="h3">{{ product.name }}</h1>
+  <dl class="row mb-0">
+    <dt class="col-sm-3">SKU</dt><dd class="col-sm-9">{{ product.sku }}</dd>
+    <dt class="col-sm-3">Cantidad</dt><dd class="col-sm-9">{{ product.quantity }}</dd>
+    <dt class="col-sm-3">Precio</dt><dd class="col-sm-9">{{ '%.2f'|format(product.unit_price) }}</dd>
+    <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9">{{ product.category }}</dd>
+    <dt class="col-sm-3">Activo</dt><dd class="col-sm-9">{% if product.is_active %}Si{% else %}No{% endif %}</dd>
+    <dt class="col-sm-3">Imagen</dt>
+    <dd class="col-sm-9">
+      {% if product.image_filename %}
+      <a href="/api/uploads/files/{{ product.image_filename }}">{{ product.image_filename }}</a>
+      {% else %}
+      Sin imagen
+      {% endif %}
+    </dd>
+    <dt class="col-sm-3">Descripcion</dt><dd class="col-sm-9">{{ product.description or '-' }}</dd>
+  </dl>
+  <div class="mt-3 d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="/">Volver</a>
+    <button class="btn btn-outline-danger" data-delete-id="{{ product.id }}" data-api-key="{{ api_key }}">Borrar</button>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}WebSocket{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Demo WebSocket inventario</h1>
+<div class="card shadow-sm p-4">
+  <div class="d-flex gap-2 mb-3">
+    <button id="btnConnect" class="btn btn-primary" type="button">Conectar</button>
+    <button id="btnPing" class="btn btn-outline-secondary" type="button" disabled>Ping</button>
+    <button id="btnBad" class="btn btn-outline-warning" type="button" disabled>Enviar invalido</button>
+  </div>
+  <pre id="wsLog" class="bg-dark text-white p-3 rounded small" style="min-height: 240px;"></pre>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const logEl = document.getElementById('wsLog');
+const btnConnect = document.getElementById('btnConnect');
+const btnPing = document.getElementById('btnPing');
+const btnBad = document.getElementById('btnBad');
+let socket = null;
+
+function log(message) {
+  logEl.textContent += message + '\n';
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+btnConnect.addEventListener('click', () => {
+  const protocol = location.protocol === 'https:' ? 'wss' : 'ws';
+  socket = new WebSocket(`${protocol}://${location.host}/ws/inventory`);
+  socket.addEventListener('open', () => {
+    log('OPEN');
+    btnPing.disabled = false;
+    btnBad.disabled = false;
+  });
+  socket.addEventListener('message', (event) => log('MSG ' + event.data));
+  socket.addEventListener('close', () => {
+    log('CLOSE');
+    btnPing.disabled = true;
+    btnBad.disabled = true;
+  });
+  socket.addEventListener('error', () => log('ERROR'));
+});
+
+btnPing.addEventListener('click', () => {
+  if (socket) socket.send(JSON.stringify({ action: 'ping' }));
+});
+
+btnBad.addEventListener('click', () => {
+  if (socket) socket.send('{not-json');
+});
+</script>
+{% endblock %}

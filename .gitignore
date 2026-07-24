@@ -1,0 +1,75 @@
+# Virtual environments
+.venv/
+venv/
+.env/
+.ENV/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+wheels/
+*.manifest
+*.spec
+pip-wheel-metadata/
+
+# uv / packaging
+.uv/
+
+# Tests and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.cache/
+
+# Linters / formatters
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Sphinx
+docs/build/
+docs/source/api/
+
+# Runtime data (SQLite, logs, uploads, exports)
+data/
+logs/
+web/static/upload/
+web/static/export/
+*.db
+*.sqlite3
+
+# IDE / editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local / temp
+*.log
+tmp/
+temp/

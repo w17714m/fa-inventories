@@ -1,0 +1,15 @@
+.bg-slate {
+  background-color: #1f2937;
+}
+
+body {
+  color: #111827;
+}
+
+.card {
+  border: 0;
+}
+
+.navbar-brand {
+  letter-spacing: 0.02em;
+}
